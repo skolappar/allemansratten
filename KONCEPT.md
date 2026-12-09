@@ -6,8 +6,8 @@ skyldigheter som följer med rätten.
 **Målgrupp:** idrott och hälsa åk 4–6 (katalogband 3–6), spelbart från ca 9 år.
 
 **Kärnmekanik:** en ritad naturscen (skog, åker, tältplats, grind, grillplats) + en fråga + tre
-svarskort. Tryck på kortet som passar. Fel svar kostar inget: en ledtråd, sedan nytt försök. Rätt
-svar på första försöket ger en stjärna. 15 uppgifter i tre nivåer, 15 stjärnor möjliga.
+svarskort. Tryck på kortet som passar. Ett fel svar ger en ledtråd och du provar igen
+– stjärnan får du när första svaret är rätt. 15 uppgifter i tre nivåer, 15 stjärnor möjliga.
 
 **Nivåer:**
 1. *Får man?* – blåbär, tomt/hemfridszon, tältning, kvistar på levande träd, ridning.

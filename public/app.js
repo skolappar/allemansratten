@@ -2,12 +2,25 @@
 (function () {
   "use strict";
   var D = window.AR;
-  var S = { niva: 1, idx: 0, stjarnor: 0, fel: 0, svarad: false, ljud: true };
+  var S = { niva: 1, idx: 0, stjarnor: 0, nivaStart: 0, fel: 0, svarad: false, ljud: true };
 
   var $ = function (id) { return document.getElementById(id); };
   var hudniva = $("hudniva"), hudupg = $("hudupg"), hudstjarnor = $("hudstjarnor");
   var fragrad = $("fragrad"), scen = $("scen"), svar = $("svar"), forklaring = $("forklaring");
   var ljudknapp = $("ljudknapp");
+
+  /* Dubbeltryck: ett andra tryck inom 450 ms efter ett godkänt tryck, eller efter att skärmen
+     bytts, räknas inte. Ett fel kort som redan är markerat räknas inte igen. */
+  var sparrTill = 0;
+  function sparr(ms) { sparrTill = Date.now() + (ms || 450); }
+  document.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest && e.target.closest("button");
+    if (!b || b.id === "ljudknapp") return;
+    if (Date.now() < sparrTill || b.classList.contains("fel")) {
+      e.stopImmediatePropagation(); e.preventDefault(); return;
+    }
+    sparr();
+  }, true);
 
   function prata(t) { if (S.ljud && typeof window.__rost === "function") window.__rost(t); }
   function tyst() { if (typeof window.__rostStopp === "function") window.__rostStopp(); }
@@ -127,8 +140,12 @@
     s += tall(44, 210, 0.8) + tall(348, 206, 0.7);
     s += '<path d="M40 250 q120 -30 320 -6" stroke="' + JOR + '" stroke-width="26" fill="none" stroke-linecap="round" opacity="0.55"/>';
     s += '<ellipse cx="196" cy="176" rx="74" ry="30" fill="' + JOR + '"/>';
-    s += '<path d="M258 168 q26 -18 30 -48 l18 6 q-2 34 -26 52 Z" fill="' + JOR + '"/>';
-    s += '<path d="M268 112 q10 -18 20 -6" stroke="' + JOR + '" stroke-width="8" fill="none" stroke-linecap="round"/>';
+    /* hals, huvud med mule nedåt framåt, öra och svans */
+    s += '<path d="M248 162 L282 110 L304 118 L274 174 Z" fill="' + JOR + '"/>';
+    s += '<ellipse cx="306" cy="124" rx="25" ry="12" transform="rotate(32 306 124)" fill="' + JOR + '"/>';
+    s += '<path d="M286 108 L292 92 L299 110 Z" fill="' + JOR + '"/>';
+    s += '<circle cx="302" cy="117" r="2.5" fill="' + K + '"/>';
+    s += '<path d="M124 166 q-22 10 -20 44" stroke="' + JOR + '" stroke-width="9" fill="none" stroke-linecap="round"/>';
     s += '<rect x="140" y="196" width="12" height="34" fill="' + JOR + '"/><rect x="170" y="200" width="12" height="30" fill="' + JOR + '"/>';
     s += '<rect x="226" y="198" width="12" height="32" fill="' + JOR + '"/><rect x="250" y="196" width="12" height="34" fill="' + JOR + '"/>';
     s += person(188, 160, 0.95, RED);
@@ -151,7 +168,7 @@
   function skrapSvg() {
     var s = botten(214);
     s += '<rect x="0" y="0" width="400" height="214" fill="' + HIMMEL + '"/>' + botten(214);
-    s += '<path d="M70 250 q130 -56 280 -18 v40 h-280 Z" fill="#b9b3a4"/>';
+    s += '<path d="M70 214 q130 -40 280 -10 v40 h-280 Z" fill="#b9b3a4"/>';
     s += '<rect x="150" y="164" width="66" height="46" rx="6" fill="' + PAPER + '" stroke="' + K + '" stroke-width="2"/>';
     s += '<rect x="232" y="180" width="34" height="30" rx="4" fill="' + PAPER + '" stroke="' + K + '" stroke-width="2"/>';
     s += '<path d="M240 180 l8 -14 h10 l8 14" fill="' + PAPER + '" stroke="' + K + '" stroke-width="2"/>';
@@ -227,17 +244,18 @@
 
   function odlingSvg() {
     var s = '<rect x="0" y="0" width="400" height="214" fill="' + HIMMEL + '"/>' + botten(214);
-    s += '<path d="M0 150 h400 v90 H0 Z" fill="#8a6a45"/>';
-    for (var i = 0; i < 5; i++) {
-      s += '<path d="M' + (20 + i * 80) + ' 300 L' + (60 + i * 80) + ' 152" stroke="#6b4c2a" stroke-width="8"/>';
+    /* åkern slutar vid x = 290; personen står på gräset bredvid och går runt */
+    s += '<path d="M0 150 h290 v90 H0 Z" fill="#8a6a45"/>';
+    for (var i = 0; i < 4; i++) {
+      s += '<path d="M' + (10 + i * 72) + ' 240 L' + (40 + i * 72) + ' 152" stroke="#6b4c2a" stroke-width="8"/>';
     }
     for (var r = 0; r < 3; r++) {
-      for (var c = 0; c < 5; c++) {
-        var x = 42 + c * 80 + r * 10, y = 180 + r * 34;
+      for (var c = 0; c < 4; c++) {
+        var x = 32 + c * 70 + r * 8, y = 178 + r * 28;
         s += '<path d="M' + x + ' ' + y + ' q-10 -14 0 -22 M' + x + ' ' + y + ' q10 -14 0 -22" stroke="' + GR2 + '" stroke-width="4" fill="none"/>';
       }
     }
-    s += person(330, 214, 1.0, BLUE);
+    s += person(345, 214, 1.0, BLUE);
     s += txt(200, 282, "en nyplöjd åker", 18);
     return svg(s);
   }
@@ -315,14 +333,18 @@
     hudstjarnor.textContent = S.stjarnor + " ★";
     fragrad.textContent = u.fraga;
     forklaring.hidden = true; forklaring.textContent = "";
+    $("nastarad").hidden = true;
     svar.innerHTML = "";
     rita(u);
     blanda(u.alt.length).forEach(function (i) {
       var b = document.createElement("button");
       b.className = "kort"; b.dataset.i = i; b.textContent = u.alt[i];
+      b.setAttribute("aria-label", "Svar " + u.alt[i]);
       b.addEventListener("click", function () { svara(i); });
       svar.appendChild(b);
     });
+    $("spela").scrollTop = 0;
+    sparr();
     setTimeout(function () { prata(u.fraga); }, 600);
   }
 
@@ -340,9 +362,13 @@
       hudstjarnor.textContent = S.stjarnor + " ★";
       markera(i, "ratt");
       forklaring.textContent = u.forklaring; forklaring.hidden = false;
+      $("nastarad").hidden = false;
+      sparr();
+      $("nasta").scrollIntoView({ block: "nearest" });
       prata(D.RATT + " " + u.forklaring);
-      S.timer = setTimeout(function () { S.timer = null; nasta(); }, 4800);
     } else {
+      var kort = svar.querySelector('[data-i="' + i + '"]');
+      if (kort && kort.classList.contains("fel")) return;
       S.fel++;
       markera(i, "fel");
       if (S.fel === 1) prata(D.FEL1);
@@ -350,44 +376,50 @@
     }
   }
 
+  /* Nästa: rösten får tala klart tills barnet trycker. Efter nivå 3 kommer slutskärmen direkt. */
   function nasta() {
     if (!S.svarad) return;
+    $("nastarad").hidden = true;
     S.svarad = false;
-    if (S.timer) { clearTimeout(S.timer); S.timer = null; }
     tyst();
     S.idx++;
-    if (S.idx >= items().length) { nivaKlar(); return; }
-    visa();
+    if (S.idx < items().length) { visa(); return; }
+    if (S.niva < 3) nivaKlar(); else slut();
   }
 
   function nivaKlar() {
+    var n = items().length;
     $("spela").hidden = true;
-    $("niva-titel").textContent = S.niva < 3 ? "Nivån är klar!" : "Alla nivåer är klara!";
-    $("niva-stjarnor").textContent = "5 uppgifter gjorda · " + S.stjarnor + " stjärnor";
+    $("niva-titel").textContent = "Nivån är klar!";
+    $("niva-stjarnor").textContent = n + " uppgifter gjorda · " + (S.stjarnor - S.nivaStart) + " av " + n + " stjärnor";
+    $("niva-vidare").textContent = "Nästa nivå";
     $("nivaklar").hidden = false;
+    sparr();
     prata(D.NIVA_KLAR);
-    var knapp = $("niva-vidare");
-    knapp.textContent = S.niva < 3 ? "Nästa nivå" : "Se resultat";
-    knapp.onclick = function () {
-      $("nivaklar").hidden = true;
-      if (S.niva < 3) {
-        S.niva++; S.idx = 0; $("spela").hidden = false; visa();
-        skicka("level", S.niva);
-        prata(D.NIVAER[S.niva - 1].intro);
-      } else slut();
-    };
+  }
+
+  function nastaNiva() {
+    $("nivaklar").hidden = true;
+    S.niva++; S.idx = 0; S.nivaStart = S.stjarnor;
+    $("spela").hidden = false;
+    visa();
+    skicka("level", S.niva);
+    prata(D.NIVAER[S.niva - 1].intro);
   }
 
   function slut() {
+    $("spela").hidden = true;
+    $("nivaklar").hidden = true;
     $("slutskarm").hidden = false;
     $("slut-stjarnor").textContent = "★ " + S.stjarnor + " av 15";
+    sparr();
     prata(D.ALLA_KLARA + " " + D.SLUT_RAD);
     skicka("round_done", Math.round(S.stjarnor / 15 * 100));
   }
 
   function starta() {
     var ljud = S.ljud;
-    S = { niva: 1, idx: 0, stjarnor: 0, fel: 0, svarad: false, ljud: ljud };
+    S = { niva: 1, idx: 0, stjarnor: 0, nivaStart: 0, fel: 0, svarad: false, ljud: ljud };
     $("startskarm").hidden = true; $("nivaklar").hidden = true; $("slutskarm").hidden = true;
     $("spela").hidden = false;
     skicka("round_start");
@@ -396,6 +428,8 @@
     prata(D.NIVAER[0].intro);
   }
 
+  $("nasta").addEventListener("click", nasta);
+  $("niva-vidare").addEventListener("click", nastaNiva);
   document.querySelector("#startskarm .play").addEventListener("click", starta);
   $("spela-igen").addEventListener("click", function () { $("slutskarm").hidden = true; starta(); });
 
