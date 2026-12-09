@@ -27,7 +27,7 @@
       forklaring: "Du får inte bryta kvistar, fälla träd eller ta näver från levande träd. Däremot får du plocka torra pinnar och grenar som redan ligger på marken." },
     { niva: 1, ritning: "rid",
       fraga: "Får du rida på en skogsstig?",
-      alt: ["Ja, men inte på känslig mark eller i en plantering", "Nej, ridning är förbjuden i skogen", "Bara på vintern när marken är frusen"], r: 0,
+      alt: ["Ja, men inte på känslig mark", "Nej, ridning är förbjuden i skogen", "Bara på vintern när marken är frusen"], r: 0,
       forklaring: "Du får rida i naturen, men inte där marken lätt skadas, som på mjuk mossa, i unga planteringar eller på odlad mark. Rid också hänsynsfullt förbi människor och djur." },
 
     { niva: 2, ritning: "fagelbo",
@@ -48,7 +48,7 @@
       forklaring: "Mellan första mars och tjugonde augusti har viltet ungar. Då ska hunden hållas under sådan uppsikt att den inte kan skada eller störa djuren, i praktiken nära dig eller i koppel." },
     { niva: 2, ritning: "eld",
       fraga: "Du vill grilla i skogen en torr sommardag. Vad gör du först?",
-      alt: ["Gör upp en stor eld så den syns", "Kollar brandrisken och eldar på grus eller sand", "Eldar under en stor gran"], r: 1,
+      alt: ["Gör upp en stor eld så den syns", "Kolla brandrisken, elda på grus", "Eldar under en stor gran"], r: 1,
       forklaring: "Kolla alltid brandrisken och om kommunen har eldningsförbud. Elda på grus, sand eller en befintlig eldplats, aldrig direkt på berghäll som spricker, och släck ordentligt med vatten." },
 
     { niva: 3, ritning: "reservat",
