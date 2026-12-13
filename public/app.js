@@ -125,12 +125,15 @@
   function kvistSvg() {
     var s = '<rect x="0" y="0" width="400" height="214" fill="' + HIMMEL + '"/>' + botten(214);
     s += '<rect x="176" y="70" width="22" height="150" fill="' + PAPER + '" stroke="' + K + '" stroke-width="3"/>';
-    for (var i = 0; i < 5; i++) s += '<line x1="' + (180 + i * 4) + '" y1="80" x2="' + (180 + i * 4) + '" y2="214" stroke="' + K + '" stroke-width="1" opacity="0.5"/>';
+    /* björkens svarta streck på den vita stammen */
+    [[177, 86, 11, 4], [187, 102, 10, 5], [177, 126, 8, 3], [183, 146, 14, 5], [177, 170, 12, 4], [188, 190, 9, 3]].forEach(function (b) {
+      s += '<rect x="' + b[0] + '" y="' + b[1] + '" width="' + b[2] + '" height="' + b[3] + '" rx="1.5" fill="' + K + '"/>';
+    });
     s += '<path d="M198 120 q52 -18 70 -52" stroke="' + JOR + '" stroke-width="9" fill="none" stroke-linecap="round"/>';
     s += '<path d="M240 96 q18 -6 26 -20" stroke="' + GR + '" stroke-width="4" fill="none"/>';
     s += '<circle cx="212" cy="104" r="18" fill="' + GR2 + '"/><circle cx="246" cy="76" r="16" fill="' + GR + '"/>';
     s += person(120, 232, 1.1, RED);
-    s += '<path d="M146 168 q26 -10 44 -14" stroke="' + K + '" stroke-width="5" stroke-linecap="round"/>';
+    s += '<path d="M132 196 q24 -22 42 -42" stroke="' + K + '" stroke-width="5" fill="none" stroke-linecap="round"/>';
     s += txt(200, 282, "en kvist på ett träd", 18);
     return svg(s);
   }
@@ -276,11 +279,14 @@
 
   function blomsterSvg() {
     var s = '<rect x="0" y="0" width="400" height="214" fill="' + HIMMEL + '"/>' + botten(214);
-    s += blomma(96, 236, 1.2, "#c9a6d8") + blomma(150, 244, 1.0, PAPER) + blomma(210, 238, 1.15, GUL);
-    s += blomma(266, 246, 0.9, "#e0a0a0") + blomma(320, 238, 1.1, "#c9a6d8");
+    s += blomma(70, 236, 1.2, "#c9a6d8") + blomma(126, 244, 1.0, PAPER) + blomma(272, 238, 1.15, GUL);
+    s += blomma(322, 246, 0.9, "#e0a0a0") + blomma(364, 238, 1.1, "#c9a6d8");
     s += person(196, 232, 1.1, GR);
-    s += '<path d="M222 190 q22 -8 34 -26" stroke="' + K + '" stroke-width="5" stroke-linecap="round"/>';
-    s += '<path d="M256 158 l16 -6 M256 158 l6 16" stroke="' + K + '" stroke-width="4" stroke-linecap="round"/>';
+    /* armen håller fram en liten bukett */
+    s += '<path d="M210 196 q16 -10 26 -26" stroke="' + K + '" stroke-width="5" fill="none" stroke-linecap="round"/>';
+    s += '<path d="M236 170 l-6 -16 M236 170 l2 -18 M236 170 l9 -14" stroke="' + GR + '" stroke-width="2.5" stroke-linecap="round"/>';
+    s += '<circle cx="230" cy="152" r="6" fill="#c9a6d8"/><circle cx="239" cy="149" r="6" fill="#e0a0a0"/><circle cx="246" cy="155" r="6" fill="' + PAPER + '" stroke="' + L + '"/>';
+    s += '<circle cx="230" cy="152" r="2" fill="' + K + '"/><circle cx="239" cy="149" r="2" fill="' + K + '"/><circle cx="246" cy="155" r="2" fill="' + K + '"/>';
     s += txt(200, 282, "en bukett vilda blommor", 18);
     return svg(s);
   }
